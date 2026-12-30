@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@noura — SongDrop®</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6b81a677852d98f2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0A',
+        'on-surface': '#F5F5F4',
+        'surface-container-low': '#121214',
+        'surface-container': '#18181B',
+        'surface-container-high': '#222226',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#F5F5F4',
+        'on-primary': '#0A0A0A',
+        'secondary': '#2A2A2E',
+        'on-secondary': '#F5F5F4',
+        'tertiary': '#D4D4D8',
+        'on-tertiary': '#0A0A0A',
+        'outline': '#9CA3AF',
+        'outline-variant': '#2E2E33',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'editorial-serif': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'editorial-label': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .vinyl-spin { animation: spinSlow 12s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .vinyl-spin { animation: none; } }
+    .film-grain {
+      background-image: radial-gradient(rgba(245, 245, 244, 0.08) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen relative overflow-x-hidden">
+
+  <!-- Atmospheric Monochrome Blur Patches -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-secondary opacity-70 blur-3xl"></div>
+    <div class="absolute top-1/2 -left-24 w-72 h-72 rounded-full bg-tertiary opacity-10 blur-3xl"></div>
+    <div class="film-grain fixed inset-0 opacity-30"></div>
+  </div>
+
+  <div class="relative z-10 max-w-md mx-auto min-h-screen flex flex-col px-page-margin pb-28">
+
+    <!-- Top Navigation Shell -->
+    <header class="pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-white/10">
+      <a href="../home/Home.html" class="flex items-baseline gap-gutter-xs" dir="ltr">
+        <span class="font-editorial text-editorial-serif text-on-surface">SongDrop®</span>
+        <span class="text-on-surface-variant font-editorial text-editorial-label">\\</span>
+        <span class="font-editorial text-editorial-label text-on-surface-variant tabular-nums">2026</span>
+      </a>
+      <nav aria-label="التنقل" class="flex items-center gap-gutter-sm">
+        <a href="../home/Home.html" class="px-gutter-sm py-gutter-xs rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant hover:text-on-surface">الرئيسية</a>
+        <a href="../dashboard/Dashboard.html" class="px-gutter-sm py-gutter-xs rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant hover:text-on-surface">لوحتي</a>
+      </nav>
+    </header>
+
+    <!-- Creator Profile Header -->
+    <section class="py-gutter-lg flex flex-col items-center text-center gap-gutter-sm border-b border-white/10">
+      <div class="w-16 h-16 rounded-full bg-white/5 backdrop-blur-2xl border border-white/10 flex items-center justify-center">
+        <span class="font-editorial text-headline-md text-on-surface" dir="ltr">N</span>
+      </div>
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface">نورة العتيبي</h1>
+        <p class="font-editorial text-editorial-label text-on-surface-variant" dir="ltr">@noura \\ 142 Drops</p>
+      </div>
+      <!-- Mood Note Pill -->
+      <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-white/5 backdrop-blur-2xl border border-white/10 text-on-surface mt-gutter-xs">
+        <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">graphic_eq</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">أبغى أغاني رايقة الليلة</span>
+      </div>
+    </section>
+
+    <!-- Public Wall of Drops -->
+    <main id="dropsWall" class="flex-1 flex flex-col gap-gutter-md pt-gutter-lg">
+
+      <!-- Drop Card 1 (With Song Reply paired mini card) -->
+      <article data-drop-id="drop-101" data-reports="0" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="drop-card bg-white/5 backdrop-blur-2xl border border-white/10 rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums">قبل 25 دقيقة</span>
+          <div class="flex items-center gap-gutter-xs">
+            <a href="../single-drop/SingleDrop.html" aria-label="مشاركة وتصدير القصة" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">ios_share</span>
+            </a>
+            <button type="button" onclick="reportDrop(this)" aria-label="إبلاغ عن المحتوى" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+            </button>
+          </div>
+        </header>
+
+        <p class="font-body text-body-lg text-on-surface text-pretty">
+          &#34;كل ما يمر هذا المقطع أتذكّر ضحكتنا في القهوة.. أتمنى لك ليلة هادية.&#34;
+        </p>
+
+        <!-- Embedded Player + CSS Spinning Vinyl -->
+        <div class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface-container border border-white/10">
+          <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-sm bg-gradient-to-br from-emerald-800/80 via-zinc-800 to-neutral-900 border border-white/10 flex items-center justify-center">
+              <span class="font-editorial text-editorial-label text-on-surface">Spotify</span>
+            </div>
+            <div class="vinyl-spin absolute -left-1 w-9 h-9 rounded-full bg-surface border border-white/25 flex items-center justify-center pointer-events-none">
+              <div class="w-2.5 h-2.5 rounded-full bg-tertiary"></div>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">ما بين بعينك — راشد الماجد</p>
+            <p class="font-editorial text-editorial-label text-on-surface-variant" dir="ltr">Spotify \\ 04:48</p>
+          </div>
+          <button type="button" onclick="togglePlay(this)" aria-label="تشغيل المعاينة" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+
+        <!-- Optional "رد بأغنية" (Song Reply) mini paired card -->
+        <div class="bg-surface-container-low border border-white/10 rounded-md p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-body-md text-tertiary shrink-0" aria-hidden="true">reply</span>
+            <div class="min-w-0">
+              <p class="font-label text-label-sm text-on-surface-variant">رد نورة بأغنية:</p>
+              <p class="font-title text-title-md text-on-surface truncate">يا غايب عن عيوني — محمد عبده</p>
+            </div>
+          </div>
+          <span class="font-editorial text-editorial-label text-on-surface-variant shrink-0" dir="ltr">YouTube</span>
+        </div>
+
+        <!-- 5 Quick Emoji Reactions -->
+        <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-white/10 flex-wrap">
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">🥹 <span>14</span></button>
+            <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">🔥 <span>6</span></button>
+            <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">💔 <span>3</span></button>
+            <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">👀 <span>9</span></button>
+            <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">🎧 <span>11</span></button>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Drop Card 2 -->
+      <article data-drop-id="drop-102" data-reports="0" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="drop-card bg-white/5 backdrop-blur-2xl border border-white/10 rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums">قبل 3 ساعات</span>
+          <div class="flex items-center gap-gutter-xs">
+            <a href="../single-drop/SingleDrop.html" aria-label="مشاركة وتصدير القصة" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">ios_share</span>
+            </a>
+            <button type="button" onclick="reportDrop(this)" aria-label="إبلاغ عن المحتوى" class="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-error">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+            </button>
+          </div>
+        </header>
+
+        <p class="font-body text-body-lg text-on-surface text-pretty">
+          &#34;أغنية أحتاج أسمعها اليوم معك وأحس إن الدنيا بخير.&#34;
+        </p>
+
+        <div class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface-container border border-white/10">
+          <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-sm bg-gradient-to-br from-sky-900/70 via-slate-800 to-zinc-900 border border-white/10 flex items-center justify-center">
+              <span class="font-editorial text-editorial-label text-on-surface">YouTube</span>
+            </div>
+            <div class="vinyl-spin absolute -left-1 w-9 h-9 rounded-full bg-surface border border-white/25 flex items-center justify-center pointer-events-none">
+              <div class="w-2.5 h-2.5 rounded-full bg-tertiary"></div>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">ليالينا — طلال مداح</p>
+            <p class="font-editorial text-editorial-label text-on-surface-variant" dir="ltr">YouTube \\ 05:19</p>
+          </div>
+          <button type="button" onclick="togglePlay(this)" aria-label="تشغيل المعاينة" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+
+        <footer class="flex items-center gap-gutter-xs flex-wrap pt-gutter-xs border-t border-white/10">
+          <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">🥹 <span>8</span></button>
+          <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">🔥 <span>2</span></button>
+          <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">💔 <span>1</span></button>
+          <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">👀 <span>4</span></button>
+          <button type="button" onclick="react(this)" class="px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface tabular-nums hover:bg-white/10">🎧 <span>15</span></button>
+        </footer>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- Sticky Bottom CTA on Mobile -->
+  <div class="fixed bottom-0 inset-x-0 z-20 bg-surface/80 backdrop-blur-2xl border-t border-white/10 px-page-margin py-gutter-md">
+    <div class="max-w-md mx-auto">
+      <button type="button" onclick="document.getElementById(&#39;sendModal&#39;).showModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary rounded-full px-gutter-lg py-3.5 font-label text-label-lg hover:opacity-90 active:scale-[0.99] transition-opacity">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">music_note</span>
+        <span data-design-text-token="label-lg">Drop أغنية</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Send Modal (No login required for sender) -->
+  <dialog id="sendModal" class="w-full max-w-md bg-surface-container border border-white/10 rounded-xl p-gutter-lg text-on-surface backdrop:bg-surface/85 backdrop:backdrop-blur-md">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 class="font-title text-title-lg text-on-surface">أهدِ نورة أغنية</h2>
+        <p class="font-body text-body-md text-on-surface-variant">بدون تسجيل دخول — يظهر إهداؤك على صفحتها فوراً.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;sendModal&#39;).close()" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="sendForm" onsubmit="submitDrop(event)" class="flex flex-col gap-gutter-md">
+      <!-- Song URL with live embed preview -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-on-surface">رابط الأغنية (Spotify / YouTube / Apple Music)</span>
+        <input id="songUrl" type="url" dir="ltr" required oninput="parseSongUrl(this.value)" placeholder="https://open.spotify.com/track/..." class="w-full bg-white/5 border border-white/10 rounded-md px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-tertiary">
+      </label>
+
+      <!-- Live Embed Preview -->
+      <div id="embedPreview" class="p-gutter-sm rounded-md bg-white/5 border border-white/10 flex items-center gap-gutter-sm" hidden>
+        <span class="material-symbols-outlined text-tertiary" aria-hidden="true">album</span>
+        <span id="embedLabel" class="font-label text-label-sm text-on-surface"></span>
+      </div>
+
+      <!-- Prompt Dice + 280-char message -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <label for="dropMessage" class="font-label text-label-lg text-on-surface">رسالتك</label>
+          <button type="button" onclick="rollPrompt()" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface hover:bg-white/10">
+            <span>🎲</span>
+            <span>اقتراح</span>
+          </button>
+        </div>
+        <textarea id="dropMessage" rows="3" maxlength="280" required placeholder="اكتب شي من القلب..." oninput="document.getElementById(&#39;charCount&#39;).textContent = this.value.length + &#39;/280&#39;" class="w-full bg-white/5 border border-white/10 rounded-md px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-tertiary"></textarea>
+        <div class="flex items-center justify-between">
+          <span id="profanityError" class="font-label text-label-sm text-error" hidden>فضلاً استخدم كلمات لطيفة تناسب الجميع.</span>
+          <span id="charCount" class="font-label text-label-sm text-on-surface-variant tabular-nums mr-auto">0/280</span>
+        </div>
+      </div>
+
+      <!-- Optional Sender Hint + Consent -->
+      <div class="p-gutter-sm rounded-md bg-white/5 border border-white/10 flex flex-col gap-gutter-xs">
+        <input id="senderHint" type="text" placeholder="تلميح اختياري (مثلاً: شفتك أمس في الكافيه)" class="w-full bg-transparent border-0 border-b border-white/10 px-0 py-1 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-0">
+        <label class="flex items-center gap-gutter-xs cursor-pointer">
+          <input id="hintConsent" type="checkbox" class="rounded bg-white/10 border-white/20 text-primary focus:ring-0">
+          <span class="font-label text-label-sm text-on-surface-variant">يظهر فقط لمشتركي SongDrop+</span>
+        </label>
+      </div>
+
+      <!-- Optional Paid Featured 24h Toggle (9 SAR = 900 halalas) -->
+      <label class="flex items-center justify-between p-gutter-sm rounded-md bg-white/5 border border-white/10 cursor-pointer">
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-on-surface">تثبيت 24 ساعة (9 ر.س)</span>
+          <span class="font-label text-label-sm text-on-surface-variant">دفع سريع عبر مدى أو Apple Pay (Moyasar)</span>
+        </div>
+        <input id="featureToggle" type="checkbox" class="rounded bg-white/10 border-white/20 text-primary focus:ring-0">
+      </label>
+
+      <button type="submit" class="w-full py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+        إرسال الإهداء
+      </button>
+    </form>
+  </dialog>
+
+  <script>
+    const prompts = [
+      'أغنية تذكّرك فيني',
+      'أغنية أحتاج أسمعها اليوم',
+      'شي ما قدرت أقوله لك'
+    ];
+    let promptIdx = 0;
+    const blockedWords = ['شتم', 'سب', 'بذيء', 'كلمة_مسيئة'];
+
+    function rollPrompt() {
+      const box = document.getElementById('dropMessage');
+      box.value = prompts[promptIdx % prompts.length] + ': ';
+      promptIdx++;
+      document.getElementById('charCount').textContent = box.value.length + '/280';
+      box.focus();
+    }
+
+    function parseSongUrl(url) {
+      const prev = document.getElementById('embedPreview');
+      const label = document.getElementById('embedLabel');
+      if (url.includes('spotify.com')) {
+        label.textContent = 'تم التعرف على رابط Spotify — جاهز للتضمين';
+        prev.hidden = false;
+      } else if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        label.textContent = 'تم التعرف على رابط YouTube — جاهز للتضمين';
+        prev.hidden = false;
+      } else if (url.includes('music.apple.com')) {
+        label.textContent = 'تم التعرف على رابط Apple Music — جاهز للتضمين';
+        prev.hidden = false;
+      } else {
+        prev.hidden = true;
+      }
+    }
+
+    function react(btn) {
+      const span = btn.querySelector('span');
+      const active = btn.dataset.reacted === '1';
+      span.textContent = parseInt(span.textContent, 10) + (active ? -1 : 1);
+      btn.dataset.reacted = active ? '0' : '1';
+      btn.classList.toggle('border-tertiary');
+    }
+
+    function togglePlay(btn) {
+      const icon = btn.querySelector('span');
+      icon.textContent = icon.textContent === 'play_arrow' ? 'pause' : 'play_arrow';
+    }
+
+    function reportDrop(btn) {
+      const card = btn.closest('.drop-card');
+      const count = parseInt(card.dataset.reports || '0', 10) + 1;
+      card.dataset.reports = count;
+      if (count >= 3) {
+        card.innerHTML = '<p class="font-label text-label-sm text-on-surface-variant text-center py-gutter-sm">تم إخفاء هذا الإهداء تلقائياً بعد ٣ بلاغات.</p>';
+      } else {
+        btn.classList.add('text-error');
+      }
+    }
+
+    function submitDrop(e) {
+      e.preventDefault();
+      const msg = document.getElementById('dropMessage').value;
+      const err = document.getElementById('profanityError');
+      if (blockedWords.some(w => msg.includes(w))) {
+        err.hidden = false;
+        return;
+      }
+      err.hidden = true;
+      const featured = document.getElementById('featureToggle').checked;
+      document.getElementById('sendModal').close();
+      alert(featured ? 'بوابة الدفع التجريبية (Moyasar — 900 هللة / مدى و Apple Pay): تم تثبيت الإهداء وإرساله!' : 'تم إرسال إهدائك بنجاح!');
+    }
+  </script>
+
+
+</body></html>

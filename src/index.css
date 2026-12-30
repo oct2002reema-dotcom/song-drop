@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #0A0A0A;
+  --color-on-surface: #F5F5F4;
+  --color-surface-container-low: #121214;
+  --color-surface-container: #18181B;
+  --color-surface-container-high: #222226;
+  --color-on-surface-variant: #9CA3AF;
+  --color-primary: #F5F5F4;
+  --color-on-primary: #0A0A0A;
+  --color-secondary: #2A2A2E;
+  --color-on-secondary: #F5F5F4;
+  --color-tertiary: #D4D4D8;
+  --color-on-tertiary: #0A0A0A;
+  --color-outline: #9CA3AF;
+  --color-outline-variant: #2E2E33;
+  --color-error: #FF897D;
+  --color-on-error: #410002;
+
+  --font-display: "IBM Plex Sans Arabic", sans-serif;
+  --font-headline: "IBM Plex Sans Arabic", sans-serif;
+  --font-title: "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", sans-serif;
+  --font-label: "IBM Plex Sans Arabic", sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #0A0A0A;
+    color: #F5F5F4;
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A2E;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3F3F46;
+  }
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(245, 245, 244, 0.08) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: spinSlow 14s linear infinite;
+}
+
+.vinyl-spin-fast {
+  animation: spinSlow 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spin,
+  .vinyl-spin-fast {
+    animation: none;
+  }
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toastEnter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-enter {
+  animation: modalEnter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}

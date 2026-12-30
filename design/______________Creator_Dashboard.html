@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — SongDrop®</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6b81a677852d98f2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0A',
+        'on-surface': '#F5F5F4',
+        'surface-container-low': '#121214',
+        'surface-container': '#18181B',
+        'surface-container-high': '#222226',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#F5F5F4',
+        'on-primary': '#0A0A0A',
+        'secondary': '#2A2A2E',
+        'on-secondary': '#F5F5F4',
+        'tertiary': '#D4D4D8',
+        'on-tertiary': '#0A0A0A',
+        'outline': '#9CA3AF',
+        'outline-variant': '#2E2E33',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'editorial-serif': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'editorial-label': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .film-grain {
+      background-image: radial-gradient(rgba(245, 245, 244, 0.08) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen relative overflow-x-hidden">
+
+  <!-- Atmospheric Monochrome Blur Patches -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-secondary opacity-70 blur-3xl"></div>
+    <div class="absolute bottom-1/4 -left-24 w-72 h-72 rounded-full bg-tertiary opacity-10 blur-3xl"></div>
+    <div class="film-grain fixed inset-0 opacity-30"></div>
+  </div>
+
+  <div class="relative z-10 max-w-md mx-auto min-h-screen flex flex-col px-page-margin pb-section">
+
+    <!-- Top Navigation Shell -->
+    <header class="pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-white/10">
+      <a href="../home/Home.html" class="flex items-baseline gap-gutter-xs" dir="ltr">
+        <span class="font-editorial text-editorial-serif text-on-surface">SongDrop®</span>
+        <span class="text-on-surface-variant font-editorial text-editorial-label">\\</span>
+        <span class="font-editorial text-editorial-label text-on-surface-variant tabular-nums">2026</span>
+      </a>
+      <nav aria-label="التنقل" class="flex items-center gap-gutter-sm">
+        <a href="../home/Home.html" class="px-gutter-sm py-gutter-xs rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant hover:text-on-surface">الرئيسية</a>
+        <a href="../profile/Profile.html" class="px-gutter-sm py-gutter-xs rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface" dir="ltr">@noura</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg pt-gutter-lg">
+
+      <!-- Dashboard Title + Plan Badge -->
+      <section class="flex items-center justify-between">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface">لوحة التحكم</h1>
+          <p class="font-label text-label-sm text-on-surface-variant">إدارة رابطك ومزاجك والإهداءات الواردة</p>
+        </div>
+        <button id="planBadgeBtn" type="button" onclick="openProModal()" class="px-gutter-md py-gutter-xs rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface hover:bg-white/10">
+          الباقة المجانية
+        </button>
+      </section>
+
+      <!-- Copy Personal Link & Edit Mood Note -->
+      <section class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">رابطك الشخصي للبايو</span>
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-surface-container border border-white/10">
+            <span class="font-editorial text-editorial-label text-on-surface truncate" dir="ltr">songdrop.app/noura</span>
+            <button id="copyBtn" type="button" onclick="copyLink()" class="px-gutter-md py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0 hover:opacity-90">
+              نسخ الرابط
+            </button>
+          </div>
+        </div>
+
+        <form onsubmit="saveMood(event)" class="flex flex-col gap-gutter-xs">
+          <label for="moodInput" class="font-label text-label-sm text-on-surface-variant">مزاجك الحالي (Mood Note)</label>
+          <div class="flex items-center gap-gutter-sm">
+            <input id="moodInput" type="text" value="أبغى أغاني رايقة الليلة" class="flex-1 min-w-0 bg-surface-container border border-white/10 rounded-md px-gutter-md py-2 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-tertiary">
+            <button type="submit" class="px-gutter-md py-2 rounded-md bg-surface-container border border-white/10 font-label text-label-sm text-on-surface hover:bg-white/10 shrink-0">
+              حفظ
+            </button>
+          </div>
+          <span id="moodSaved" class="font-label text-label-sm text-tertiary" hidden>تم تحديث المزاج في صفحتك.</span>
+        </form>
+
+        <!-- Exclusive Vinyl Themes (Pro) -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">ثيم أسطوانة الفينيل</span>
+            <span class="font-editorial text-editorial-label text-on-surface-variant" dir="ltr">SongDrop+</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" onclick="selectTheme(this, false)" class="py-2 rounded-md bg-surface-container border border-tertiary font-label text-label-sm text-on-surface">كلاسيك</button>
+            <button type="button" onclick="selectTheme(this, true)" class="py-2 rounded-md bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-label-sm pro-lock" aria-hidden="true">lock</span>
+              <span>شفاف</span>
+            </button>
+            <button type="button" onclick="selectTheme(this, true)" class="py-2 rounded-md bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-label-sm pro-lock" aria-hidden="true">lock</span>
+              <span>ريترو</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Received Drops Header -->
+      <div class="flex items-center justify-between border-y border-white/10 py-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface">الإهداءات الواردة</span>
+        <span class="font-editorial text-editorial-label text-on-surface-variant tabular-nums" dir="ltr">INBOX \\ 02</span>
+      </div>
+
+      <!-- Received Drops List -->
+      <section class="flex flex-col gap-gutter-md">
+
+        <!-- Inbox Item 1 -->
+        <article class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface">ما بين بعينك — راشد الماجد</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">قبل 25 د</span>
+          </header>
+
+          <p class="font-body text-body-md text-on-surface text-pretty">
+            &#34;كل ما يمر هذا المقطع أتذكّر ضحكتنا في القهوة.. أتمنى لك ليلة هادية.&#34;
+          </p>
+
+          <!-- Consented Sender Hint -->
+          <div class="p-gutter-sm rounded-md bg-surface-container border border-white/10 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">visibility</span>
+              <span class="font-label text-label-sm text-on-surface-variant">تلميح المرسل:</span>
+              <span class="sender-hint-text font-label text-label-sm text-on-surface blur-sm select-none">شفتك أمس في كافيه التحلية</span>
+            </div>
+            <button type="button" onclick="handleProAction(this)" class="pro-unlock-btn text-label-sm font-label text-tertiary hover:underline">كشف</button>
+          </div>
+
+          <!-- Actions -->
+          <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-white/10 flex-wrap">
+            <div class="flex items-center gap-gutter-xs">
+              <a href="../profile/Profile.html" class="px-gutter-sm py-1.5 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface hover:bg-white/10">رد بأغنية</a>
+              <button type="button" onclick="handleProAction(this)" class="px-gutter-sm py-1.5 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant hover:text-on-surface inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-label-sm pro-lock" aria-hidden="true">lock</span>
+                <span>تثبيت</span>
+              </button>
+            </div>
+            <button type="button" onclick="toggleHideDrop(this)" class="px-gutter-sm py-1.5 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant hover:text-on-surface inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-label-sm pro-lock" aria-hidden="true">lock</span>
+              <span class="hide-label">إخفاء من صفحتي</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Inbox Item 2 -->
+        <article class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface">ليالينا — طلال مداح</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">قبل 3 س</span>
+          </header>
+
+          <p class="font-body text-body-md text-on-surface text-pretty">
+            &#34;أغنية أحتاج أسمعها اليوم معك وأحس إن الدنيا بخير.&#34;
+          </p>
+
+          <footer class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-white/10 flex-wrap">
+            <div class="flex items-center gap-gutter-xs">
+              <a href="../profile/Profile.html" class="px-gutter-sm py-1.5 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface hover:bg-white/10">رد بأغنية</a>
+              <button type="button" onclick="handleProAction(this)" class="px-gutter-sm py-1.5 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant hover:text-on-surface inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-label-sm pro-lock" aria-hidden="true">lock</span>
+                <span>تثبيت</span>
+              </button>
+            </div>
+            <button type="button" onclick="toggleHideDrop(this)" class="px-gutter-sm py-1.5 rounded-full bg-white/5 border border-white/10 font-label text-label-sm text-on-surface-variant hover:text-on-surface inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-label-sm pro-lock" aria-hidden="true">lock</span>
+              <span class="hide-label">إخفاء من صفحتي</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- SongDrop+ Upgrade Modal (Moyasar Checkout Placeholder: 1900 halalas) -->
+  <dialog id="proModal" class="w-full max-w-md bg-surface-container border border-white/10 rounded-xl p-gutter-lg text-on-surface backdrop:bg-surface/85 backdrop:backdrop-blur-md">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <p class="font-editorial text-editorial-label text-tertiary" dir="ltr">SONGDROP+ \\ PRO</p>
+        <h2 class="font-headline text-headline-md text-on-surface">SongDrop+ (19 ر.س/شهر)</h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;proModal&#39;).close()" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <ul class="flex flex-col gap-gutter-sm mb-gutter-lg font-body text-body-md text-on-surface-variant">
+      <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-tertiary text-body-md" aria-hidden="true">check</span> إخفاء وأرشفة أي إهداء من صفحتك العامة</li>
+      <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-tertiary text-body-md" aria-hidden="true">check</span> كشف تلميحات المرسلين (بموافقتهم المسبقة)</li>
+      <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-tertiary text-body-md" aria-hidden="true">check</span> تثبيت الإهداءات المفضلة + ثيمات فينيل حصرية</li>
+      <li class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-tertiary text-body-md" aria-hidden="true">check</span> إزالة علامة SongDrop® عند تصدير الستوري</li>
+    </ul>
+
+    <!-- Moyasar Checkout Placeholder (1900 halalas) -->
+    <div class="p-gutter-md rounded-md bg-white/5 border border-white/10 flex flex-col gap-gutter-sm mb-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-on-surface-variant">الدفع الآمن عبر Moyasar</span>
+        <span class="font-label text-label-sm text-on-surface tabular-nums">19.00 ر.س</span>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" onclick="activateProDemo()" class="py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Apple Pay</button>
+        <button type="button" onclick="activateProDemo()" class="py-2.5 rounded-full bg-white/10 border border-white/15 font-label text-label-lg text-on-surface hover:bg-white/15">بطاقة مدى</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    let isPro = false;
+
+    function copyLink() {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'تم النسخ ✓';
+      setTimeout(() => { btn.textContent = 'نسخ الرابط'; }, 1800);
+    }
+
+    function saveMood(e) {
+      e.preventDefault();
+      const msg = document.getElementById('moodSaved');
+      msg.hidden = false;
+      setTimeout(() => { msg.hidden = true; }, 2200);
+    }
+
+    function openProModal() {
+      document.getElementById('proModal').showModal();
+    }
+
+    function handleProAction(btn) {
+      if (!isPro) { openProModal(); return; }
+      document.querySelectorAll('.sender-hint-text').forEach(el => el.classList.remove('blur-sm', 'select-none'));
+    }
+
+    function toggleHideDrop(btn) {
+      if (!isPro) { openProModal(); return; }
+      const label = btn.querySelector('.hide-label');
+      label.textContent = label.textContent === 'إخفاء من صفحتي' ? 'إظهار في صفحتي' : 'إخفاء من صفحتي';
+    }
+
+    function selectTheme(btn, requiresPro) {
+      if (requiresPro && !isPro) { openProModal(); return; }
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('border-tertiary', 'bg-white/10', 'text-on-surface'));
+      btn.classList.add('border-tertiary', 'bg-white/10', 'text-on-surface');
+    }
+
+    function activateProDemo() {
+      isPro = true;
+      document.getElementById('proModal').close();
+      document.getElementById('planBadgeBtn').textContent = 'SongDrop+ ✓';
+      document.querySelectorAll('.pro-lock').forEach(el => el.hidden = true);
+      document.querySelectorAll('.sender-hint-text').forEach(el => el.classList.remove('blur-sm', 'select-none'));
+      document.querySelectorAll('.pro-unlock-btn').forEach(el => el.hidden = true);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "SongDrop®",
+  "description": "خذ رابطك الشخصي واستقبل أغاني وكلام من القلب — منصة إهداءات موسيقية لروابط البايو.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

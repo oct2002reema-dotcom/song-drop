@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تصدير القصة — SongDrop®</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6b81a677852d98f2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0A',
+        'on-surface': '#F5F5F4',
+        'surface-container-low': '#121214',
+        'surface-container': '#18181B',
+        'surface-container-high': '#222226',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#F5F5F4',
+        'on-primary': '#0A0A0A',
+        'secondary': '#2A2A2E',
+        'on-secondary': '#F5F5F4',
+        'tertiary': '#D4D4D8',
+        'on-tertiary': '#0A0A0A',
+        'outline': '#9CA3AF',
+        'outline-variant': '#2E2E33',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'editorial-serif': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'editorial-label': ['13px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .vinyl-spin { animation: spinSlow 14s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .vinyl-spin { animation: none; } }
+    .film-grain {
+      background-image: radial-gradient(rgba(245, 245, 244, 0.08) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen relative overflow-x-hidden">
+
+  <!-- Atmospheric Monochrome Blur Patches -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-secondary opacity-70 blur-3xl"></div>
+    <div class="absolute bottom-1/4 -left-24 w-72 h-72 rounded-full bg-tertiary opacity-10 blur-3xl"></div>
+    <div class="film-grain fixed inset-0 opacity-30"></div>
+  </div>
+
+  <div class="relative z-10 max-w-md mx-auto min-h-screen flex flex-col px-page-margin pb-section">
+
+    <!-- Contextual Header -->
+    <header class="pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-white/10">
+      <a href="../profile/Profile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        <span>رجوع لصفحة <span dir="ltr">@noura</span></span>
+      </a>
+      <span class="font-editorial text-editorial-label text-on-surface-variant" dir="ltr">STORY EXPORT \\ 2026</span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg pt-gutter-lg">
+
+      <!-- Format Switcher: 9:16 TikTok/Snap Story vs 1:1 X Post -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-sm p-1 rounded-full bg-white/5 border border-white/10">
+          <button id="btn916" type="button" onclick="setFormat(&#39;9:16&#39;)" class="py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors">
+            ستوري 9:16 (TikTok / Snap)
+          </button>
+          <button id="btn11" type="button" onclick="setFormat(&#39;1:1&#39;)" class="py-2 rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors">
+            منشور 1:1 (X)
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Export Card Preview -->
+      <section class="flex justify-center">
+        <div id="exportPreview" class="w-full max-w-[300px] aspect-[9/16] bg-surface border border-white/15 rounded-xl p-gutter-lg flex flex-col justify-between relative overflow-hidden">
+          <!-- Inner monochrome radial blur -->
+          <div class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 rounded-full bg-secondary opacity-80 blur-2xl" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-tertiary opacity-10 blur-2xl" aria-hidden="true"></div>
+
+          <header class="relative z-10 flex items-center justify-between">
+            <span class="font-editorial text-editorial-label text-on-surface-variant" dir="ltr">@noura</span>
+            <span class="font-editorial text-editorial-label text-on-surface-variant" dir="ltr">DROP #101</span>
+          </header>
+
+          <!-- Center Frosted Card -->
+          <div class="relative z-10 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                <div class="w-10 h-10 rounded-sm bg-gradient-to-br from-emerald-800/80 via-zinc-800 to-neutral-900 border border-white/10"></div>
+                <div class="vinyl-spin absolute -left-1 w-7 h-7 rounded-full bg-surface border border-white/25 flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-on-surface truncate">ما بين بعينك</p>
+                <p class="font-label text-label-sm text-on-surface-variant truncate">راشد الماجد</p>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-on-surface text-pretty leading-relaxed">
+              &#34;كل ما يمر هذا المقطع أتذكّر ضحكتنا في القهوة.. أتمنى لك ليلة هادية.&#34;
+            </p>
+          </div>
+
+          <footer id="previewWatermark" class="relative z-10 text-center">
+            <span class="font-editorial text-editorial-label text-on-surface-variant" dir="ltr">SongDrop® — 2026</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- Watermark Pro Toggle + Download PNG Button -->
+      <section class="flex flex-col gap-gutter-md">
+        <label class="flex items-center justify-between p-gutter-md rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+          <div>
+            <p class="font-label text-label-lg text-on-surface">إزالة علامة SongDrop®</p>
+            <p class="font-label text-label-sm text-on-surface-variant">ميزة لمشتركي SongDrop+</p>
+          </div>
+          <input id="proWatermarkToggle" type="checkbox" onchange="toggleWatermark(this.checked)" class="rounded bg-white/10 border-white/20 text-primary focus:ring-0">
+        </label>
+
+        <button type="button" onclick="downloadStoryPng()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary rounded-full px-gutter-lg py-3.5 font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg">تحميل البطاقة PNG</span>
+        </button>
+
+        <p id="exportStatus" class="text-center font-label text-label-sm text-tertiary" hidden></p>
+      </section>
+
+      <!-- Offscreen Canvas for PNG Generation -->
+      <canvas id="storyCanvas" hidden></canvas>
+
+    </main>
+  </div>
+
+  <script>
+    let currentFormat = '9:16';
+
+    function setFormat(fmt) {
+      currentFormat = fmt;
+      const preview = document.getElementById('exportPreview');
+      const b916 = document.getElementById('btn916');
+      const b11 = document.getElementById('btn11');
+      if (fmt === '9:16') {
+        preview.classList.remove('aspect-square');
+        preview.classList.add('aspect-[9/16]');
+        b916.className = 'py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors';
+        b11.className = 'py-2 rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors';
+      } else {
+        preview.classList.remove('aspect-[9/16]');
+        preview.classList.add('aspect-square');
+        b11.className = 'py-2 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors';
+        b916.className = 'py-2 rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors';
+      }
+    }
+
+    function toggleWatermark(hide) {
+      document.getElementById('previewWatermark').hidden = hide;
+    }
+
+    function downloadStoryPng() {
+      const canvas = document.getElementById('storyCanvas');
+      const w = 1080;
+      const h = currentFormat === '9:16' ? 1920 : 1080;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      // Deep charcoal #0A0A0A background
+      ctx.fillStyle = '#0A0A0A';
+      ctx.fillRect(0, 0, w, h);
+
+      // Soft radial smoky-grey blur
+      const g1 = ctx.createRadialGradient(w * 0.8, h * 0.15, 20, w * 0.8, h * 0.15, 500);
+      g1.addColorStop(0, 'rgba(42,42,46,0.9)');
+      g1.addColorStop(1, 'rgba(10,10,10,0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w, h);
+
+      // Frosted card
+      const cardW = w - 160;
+      const cardH = 440;
+      const cardX = 80;
+      const cardY = (h - cardH) / 2;
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(cardX, cardY, cardW, cardH, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      // Song title & message
+      ctx.fillStyle = '#F5F5F4';
+      ctx.font = '600 38px "IBM Plex Sans Arabic", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('ما بين بعينك — راشد الماجد', cardX + cardW - 48, cardY + 110);
+
+      ctx.fillStyle = '#D4D4D8';
+      ctx.font = '400 34px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('"كل ما يمر هذا المقطع أتذكّر ضحكتنا في القهوة.."', cardX + cardW - 48, cardY + 230);
+
+      // Watermark
+      if (!document.getElementById('proWatermarkToggle').checked) {
+        ctx.fillStyle = '#9CA3AF';
+        ctx.font = '400 30px "Instrument Serif", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SongDrop® — 2026', w / 2, h - 90);
+      }
+
+      const status = document.getElementById('exportStatus');
+      status.textContent = 'تم تجهيز بطاقة ' + currentFormat + ' بدقة ' + w + '×' + h + ' بكسل!';
+      status.hidden = false;
+    }
+  </script>
+
+
+</body></html>
